@@ -33,10 +33,10 @@ test('network binding refuses to start without an access token',()=>{
   assert.notEqual(attempt.status,0);
   assert.match(attempt.stderr,/MORS_ACCESS_TOKEN/);
 });
-test('network binding accepts the configured twelve-character access code minimum',async t=>{
-  const base=await startLanServer(t,{MORS_ACCESS_TOKEN:'test-code-12'});
+test('network binding accepts the configured 32-character access token minimum',async t=>{
+  const base=await startLanServer(t,{MORS_ACCESS_TOKEN:'0123456789abcdef0123456789abcdef'});
   assert.equal((await fetch(`${base}/`)).status,401);
-  const response=await fetch(`${base}/api/auth`,{method:'POST',headers:form,body:new URLSearchParams({token:'test-code-12'}),redirect:'manual'});
+  const response=await fetch(`${base}/api/auth`,{method:'POST',headers:form,body:new URLSearchParams({token:'0123456789abcdef0123456789abcdef'}),redirect:'manual'});
   assert.equal(response.status,303);
 });
 test('public read-only mode serves judges without login and allows only trusted Copilot writes', {timeout:20000}, async t=>{
