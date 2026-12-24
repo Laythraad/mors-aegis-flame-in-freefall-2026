@@ -33,6 +33,9 @@ jobs:
       - name: Run tests
         run: npm test
 
+      - name: Check JavaScript syntax and committed secrets
+        run: node scripts/check.mjs
+
       - name: Audit bundled research data
         run: npm run data:audit
 
