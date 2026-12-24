@@ -49,16 +49,7 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
-          mapfile -t files < <(git diff --name-only "$BASE_SHA" "$HEAD_SHA" -- public/app.js public/lib | grep -E '\.js || true)
-          if (( ${#files[@]} )); then
-            npx --yes prettier@3 --check "${files[@]}"
-          else
-            echo "No frontend JavaScript files changed; skipping formatting check."
-          fi
-
-      - name: Run lint
-        run: npm run lint
- || true)
+          mapfile -t files < <(git diff --name-only "$BASE_SHA" "$HEAD_SHA" -- public/app.js public/lib | grep -E '\.js$' || true)
           if (( ${#files[@]} )); then
             npx --yes prettier@3 --check "${files[@]}"
           else
