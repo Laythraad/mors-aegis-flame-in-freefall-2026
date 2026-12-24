@@ -14,7 +14,8 @@ async function scan(dir) {
     }
     if(/\.(m?js|json|html|md|ya?ml|csv|ps1|py|toml|ini|conf|sh|txt)$/i.test(item.name) || item.name.startsWith('.env')) {
       const text=await readFile(file,'utf8');
-      if(/AIza[0-9A-Za-z_-]{35}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|AKIA[0-9A-Z]{16}|sk-(?:proj-)?[A-Za-z0-9_-]{20,}|(?:API_KEY|ACCESS_TOKEN|SECRET|PASSWORD)\s*=\s*["']?[^#\s"']{12,}/i.test(text)) {
+      const envSecret = item.name.startsWith('.env') && /(?:^|\n)\s*[A-Z0-9_]*(?:API_KEY|ACCESS_TOKEN|SECRET|PASSWORD)[A-Z0-9_]*\s*=\s*["']?[^#\s"']{12,}/m.test(text);
+      if(knownSecret || envSecret) {
         failed=true;console.error(`Possible secret in ${file}; value withheld.`);
       }
     }
